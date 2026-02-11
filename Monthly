@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<title>ماہانہ جائزہ فارم</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body {
+    font-family: 'Noto Nastaliq Urdu', Arial;
+    direction: rtl;
+    background: #f4f6f9;
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    margin: auto;
+}
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+label {
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1a252f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>ماہانہ جائزہ فارم</h2>
+
+<form id="reportForm">
+
+<label>نام</label>
+<input type="text" id="name" required>
+
+<label>کیا اس ماہ جماعت کی کسی کتاب کا مطالعہ کیا؟</label>
+<select id="q1"><option>ہاں</option><option>نہیں</option></select>
+
+<label>کیا ۵ وقت نماز کی ادائیگی کررہے ہیں؟</label>
+<select id="q2"><option>ہاں</option><option>نہیں</option></select>
+
+<label>کتنی نمازیں باجماعت اداکررہے ہیں؟</label>
+<select id="q3"><option>ہاں</option><option>نہیں</option></select>
+
+<label>نماز جمعہ اداکررہے ہیں؟</label>
+<select id="q4"><option>ہاں</option><option>نہیں</option></select>
+
+<label>حضور کے کتنے خطبات سنے؟</label>
+<input type="number" id="q5" min="1" max="5">
+
+<label>This Week With Huzoor دیکھا؟</label>
+<select id="q6"><option>ہاں</option><option>نہیں</option></select>
+
+<label>کتنے مہمانوں کو چائے/کھانے پر دعوت دی؟</label>
+<input type="number" id="q7">
+
+<label>کتنے مہمانوں کو خوشیوں میں شامل کیا؟</label>
+<input type="number" id="q8">
+
+<label>کتنے مہمانوں کی خوشیوں میں شامل ہوئے؟</label>
+<input type="number" id="q9">
+
+<label>کتنے مہمانوں کی بیمارپرسی کی؟</label>
+<input type="number" id="q10">
+
+<label>تقسیم اناج/کپڑے/ادویات کیں؟</label>
+<select id="q11"><option>ہاں</option><option>نہیں</option></select>
+
+<label>چندہ مکمل کرلیا؟</label>
+<select id="q12"><option>ہاں</option><option>نہیں</option></select>
+
+<label>کسی ناصرسے ملاقات کی؟</label>
+<select id="q13"><option>ہاں</option><option>نہیں</option></select>
+
+<label>نفلی روزہ رکھا؟</label>
+<select id="q14"><option>ہاں</option><option>نہیں</option></select>
+
+<label>حضور کی خدمت میں خط لکھا؟</label>
+<select id="q15"><option>ہاں</option><option>نہیں</option></select>
+
+<label>دعوت کے سلسلہ میں افراد سے ملاقات کی؟</label>
+<select id="q16"><option>ہاں</option><option>نہیں</option></select>
+
+<label>وقف عارضی فارم پُر کیا؟</label>
+<select id="q17"><option>ہاں</option><option>نہیں</option></select>
+
+<label>مقررہ دعائیں پڑھتے ہیں؟</label>
+<select id="q18"><option>ہاں</option><option>نہیں</option></select>
+
+<label>تعلیمی پروگرام برائے عاملہ کا مطالعہ کیا؟</label>
+<select id="q19"><option>ہاں</option><option>نہیں</option></select>
+
+<button type="button" onclick="generatePDF()">Submit اور PDF بنائیں</button>
+
+</form>
+</div>
+
+<script>
+async function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    let y = 10;
+
+    function addLine(text) {
+        doc.text(text, 10, y);
+        y += 8;
+    }
+
+    addLine("ماہانہ جائزہ رپورٹ");
+    addLine("-----------------------------");
+    addLine("نام: " + document.getElementById("name").value);
+    addLine("کتاب مطالعہ: " + q1.value);
+    addLine("پانچ وقت نماز: " + q2.value);
+    addLine("باجماعت نماز: " + q3.value);
+    addLine("نماز جمعہ: " + q4.value);
+    addLine("خطبات سنے: " + q5.value);
+    addLine("This Week With Huzoor: " + q6.value);
+    addLine("مہمان دعوت: " + q7.value);
+    addLine("خوشیوں میں شامل کیا: " + q8.value);
+    addLine("خوشیوں میں شامل ہوئے: " + q9.value);
+    addLine("بیمارپرسی: " + q10.value);
+    addLine("تقسیم خدمت: " + q11.value);
+    addLine("چندہ مکمل: " + q12.value);
+    addLine("ناصر سے ملاقات: " + q13.value);
+    addLine("نفلی روزہ: " + q14.value);
+    addLine("خط لکھا: " + q15.value);
+    addLine("دعوت ملاقاتیں: " + q16.value);
+    addLine("وقف عارضی فارم: " + q17.value);
+    addLine("مقررہ دعائیں: " + q18.value);
+    addLine("تعلیمی پروگرام مطالعہ: " + q19.value);
+
+    doc.save("ماہانہ_جائزہ.pdf");
+}
+</script>
+
+</body>
+</html>
